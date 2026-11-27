@@ -364,7 +364,7 @@ function showResult(){
     <button class="qbtn" id="qAgain" style="border:0;color:var(--dusty);margin-top:4px">Play again</button>`;
   document.getElementById('qAgain').onclick=startQuiz;
   const btn=document.getElementById('qShare');
-  makeStory(C).then(f=>{ storyFile=f; btn.disabled=false; btn.textContent='Share to my story ✦'; })
+  makeStory(C).then(f=>{ storyFile=f; btn.disabled=false; btn.textContent='Post to my instagram story ✦'; })
               .catch(()=>{ btn.disabled=false; btn.textContent='Share my court ✦'; });
   btn.onclick=async()=>{
     track('quiz-share-'+top);
