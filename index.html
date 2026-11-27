@@ -361,7 +361,7 @@ function showResult(){
       <div class="qnum">You belong to the</div><div class="qres-title">${C.name}</div></div></div>
     <p class="qres-desc">${C.desc}</p>
     <button class="qbtn primary" id="qShare" disabled>Preparing your story…</button>
-    <button class="qbtn" id="qAgain" style="border:0;color:var(--dusty);margin-top:4px">Play again</button>`;
+    <p style="font-size:12px;color:#789DA8;margin-top:10px">Choose Instagram → Story and tag @artworks.by.lucew ✦</p><button class="qbtn" id="qAgain" style="border:0;color:var(--dusty);margin-top:4px">Play again</button>`;
   document.getElementById('qAgain').onclick=startQuiz;
   const btn=document.getElementById('qShare');
   makeStory(C).then(f=>{ storyFile=f; btn.disabled=false; btn.textContent='Post to my instagram story ✦'; })
