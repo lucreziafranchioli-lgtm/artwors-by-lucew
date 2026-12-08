@@ -239,6 +239,11 @@
     background:linear-gradient(160deg,rgba(14,18,51,.98),rgba(43,40,110,.96));border-top:1px solid rgba(232,162,245,.6);
     border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);color:var(--pearl)}
   .vcard.open{transform:translateY(0)}
+  .vcard .vimg{display:block;width:100%;max-width:300px;aspect-ratio:4/5;margin:0 auto 6px;border-radius:18px;overflow:hidden;
+    border:1px solid rgba(232,162,245,.55);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);background:#090B22}
+  .vcard .vimg img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform .9s ease}
+  .vcard .vimg img.on{opacity:1;transform:scale(1)}
+  @media (max-width:899px){.vcard{max-height:82vh}}
   .vcard .grab{width:44px;height:4px;border-radius:4px;background:rgba(201,205,235,.35);margin:-8px auto 16px}
   .vcard h3{font-family:'Milesdane','Cormorant',serif;font-weight:500;font-size:32px;line-height:1.05;margin:10px 0 14px}
   .vtag{display:inline-block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--champagne);
@@ -609,11 +614,11 @@ const PLACES = [
       let tx=txT-px*s, ty=tyT-py*s; tx=Math.min(0,Math.max(W-W*s,tx)); ty=Math.min(0,mobile?ty:Math.max(H-H*s,ty));
       vzoom.style.transformOrigin='0 0'; vzoom.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'; }
     const row=(t,v)=>v?'<dt>'+t+'</dt><dd>'+esc(v)+'</dd>':'';
-    vcard.innerHTML='<div class="grab" aria-hidden="true"></div><span class="vtag">'+esc(p.tag)+'</span><h3>'+esc(p.name)+'</h3><dl style="margin:0">'
+    vcard.innerHTML='<div class="grab" aria-hidden="true"></div><div class="vimg"><img src="place-'+p.id+'.jpg" alt="'+esc(p.name)+'" onload="this.classList.add(\'on\')"></div><span class="vtag">'+esc(p.tag)+'</span><h3>'+esc(p.name)+'</h3><dl style="margin:0">'
       +row('Where it is',p.where)+row('What it\'s like',p.what)+row('Who lives here',p.who)
       +((p.books&&p.books.length)?'<dt>Appears in</dt><dd><div class="vchips">'+p.books.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></dd>':'')+'</dl>'
       +'<button class="vback" id="vback">Back to the map</button>';
-    vcard.classList.add('open');
+    vcard.scrollTop=0; vcard.classList.add('open');
     document.getElementById('vback').addEventListener('click',e=>{ e.stopPropagation(); backToMap(btn); });
     document.getElementById('vback').focus({preventScroll:true});
   }
@@ -622,7 +627,9 @@ const PLACES = [
     vzoom.style.transform=''; vspots.querySelectorAll('.hs').forEach(x=>x.classList.remove('active'));
     if(btn) btn.focus({preventScroll:true});
   }
+  let placesPreloaded=false;
   function openMap(){
+    if(!placesPreloaded){ placesPreloaded=true; PLACES.forEach(p=>{ const im=new Image(); im.src='place-'+p.id+'.jpg'; }); }
     vmap.classList.add('open'); requestAnimationFrame(()=>requestAnimationFrame(()=>vmap.classList.add('show')));
     document.body.style.overflow='hidden';
     document.getElementById('vclose').focus({preventScroll:true});
