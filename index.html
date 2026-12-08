@@ -25,7 +25,7 @@
   .skybg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 2.5s ease}
   .skybg.on{opacity:1}
   #bg-dawn {background:linear-gradient(180deg,#23245A 0%,#6473CA 38%,#E8A2F5 70%,#FEC4C6 100%)}
-  #bg-day  {background:linear-gradient(180deg,#22417F 0%,#2B74A9 35%,#6EB7CC 70%,#BFE0EA 100%)}
+  #bg-day  {background:linear-gradient(180deg,#22417F 0%,#2B74A9 40%,#3F86B8 75%,#5B9FC4 100%)}
   #bg-dusk {background:linear-gradient(180deg,#0E1233 0%,#3D2F7A 40%,#9C79F4 72%,#FEC4C6 100%)}
   #bg-night{background:radial-gradient(120% 70% at 50% -10%,#2A2470 0%,#0E1233 55%,#090B22 100%)}
   .orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%;transition:all 2.5s ease;opacity:0}
@@ -191,15 +191,16 @@
     border:1px solid rgba(232,162,245,.55);border-radius:999px;padding:6px 14px;margin-top:4px}
   .comm .open i{width:7px;height:7px;border-radius:50%;background:#6EB7CC;box-shadow:0 0 10px #6EB7CC;animation:pulse 2.4s infinite}
   .comm-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;text-align:left}
-  .comm-item{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:rgba(244,238,248,.06);border:1px solid rgba(201,205,235,.18)}
+  .comm-item{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:rgba(14,18,51,.62);border:1px solid rgba(232,162,245,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .comm-item .ci{flex:0 0 40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(135deg,rgba(156,121,244,.55),rgba(14,18,51,.9));border:1px solid rgba(232,162,245,.45)}
   .comm-item .ci svg{width:20px;height:20px;stroke:var(--pearl);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .comm-item b{display:block;font-weight:500;font-size:15.5px}
-  .comm-item span{display:block;font-size:12.5px;line-height:1.45;color:var(--silver);margin-top:3px}
-  .comm-note{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dusty);margin-top:16px}
+  .comm-item span{display:block;font-size:12.5px;line-height:1.45;color:rgba(244,238,248,.85);margin-top:3px}
+  .comm-item b{color:#fff}
+  .comm-note{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--pearl);margin-top:16px;padding:6px 14px;border-radius:999px;background:rgba(14,18,51,.45)}
   .comm-cta{margin-top:16px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;
-    padding:14px 26px;border-radius:999px;background:transparent;color:var(--pearl);border:1px solid rgba(232,162,245,.8);transition:box-shadow .3s,background .3s}
+    padding:14px 26px;border-radius:999px;background:transparent;color:var(--pearl);border:1px solid rgba(232,162,245,.8);transition:box-shadow .3s,background .3s;background:rgba(14,18,51,.6)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .comm-cta:hover{background:rgba(232,162,245,.12);box-shadow:0 0 22px 4px rgba(232,162,245,.25)}
   .comm-cta svg{width:18px;height:18px;fill:var(--pearl)}
   /* ====== CLOSING + VELARIS MAP ====== */
